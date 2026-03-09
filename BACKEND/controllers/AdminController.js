@@ -1,6 +1,6 @@
 const Lead = require('../models/User'); 
 const Project = require('../models/Project');
-const Quote = require('../models/quote'); 
+const Quote = require('../models/Quote'); 
 const Testimonial = require('../models/Testimonial'); 
 const Admin = require('../models/Admin');
 const Settings = require('../models/Settings');
