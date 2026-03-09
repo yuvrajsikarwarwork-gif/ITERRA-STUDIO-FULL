@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Plus, CheckCircle2, AlertCircle, ShieldAlert, X, KeyRound, ImageIcon, Rocket } from 'lucide-react';
 
@@ -41,6 +41,9 @@ const AdminPanel = () => {
     const [formData, setFormData] = useState({});
     const [editId, setEditId] = useState(null);
 
+    // Live Backend URL
+    const API_BASE = "https://iterra-studio-full.onrender.com";
+
     // 2. HELPER FUNCTIONS
     const notify = (msg, type = 'success') => {
         setNotification({ show: true, msg, type });
@@ -77,7 +80,7 @@ const AdminPanel = () => {
     const fetchData = async () => {
         try {
             const epMap = { 'Leads': 'leads', 'Projects': 'all-projects', 'Mindset': 'all-quotes', 'Feedback': 'all-feedback', 'Settings': 'settings' };
-            const res = await fetch(`http://localhost:5000/api/admin/${epMap[activeTab]}`);
+            const res = await fetch(`${API_BASE}/api/admin/${epMap[activeTab]}`);
             const data = await res.json();
             if (data.success) {
                 if (activeTab === 'Settings') { setSettingsData(data.data || {}); fetchUsers(); }
@@ -91,7 +94,7 @@ const AdminPanel = () => {
 
     const fetchUsers = async () => {
         try {
-            const res = await fetch('http://localhost:5000/api/admin/users');
+            const res = await fetch(`${API_BASE}/api/admin/users`);
             const data = await res.json();
             if (data.success) setAdminUsers(data.data);
         } catch (err) { console.error("User Sync Error", err); }
@@ -102,7 +105,7 @@ const AdminPanel = () => {
     const handleLogin = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch('http://localhost:5000/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(loginData) });
+            const res = await fetch(`${API_BASE}/api/admin/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(loginData) });
             const d = await res.json();
             if(d.success) { 
                 setIsLoggedIn(true); setCurrentUser({ id: d.adminId, username: d.user });
@@ -116,7 +119,7 @@ const AdminPanel = () => {
         if (!formData.email) return notify("Email required.", 'error');
         setIsLoading(true);
         try {
-            const res = await fetch(`http://localhost:5000/api/admin/user/send-otp`, {
+            const res = await fetch(`${API_BASE}/api/admin/user/send-otp`, {
                 method: 'POST', headers: { 'Content-Type': 'application/json' }, 
                 body: JSON.stringify({ contact: formData.email.trim().toLowerCase() })
             });
@@ -137,7 +140,7 @@ const AdminPanel = () => {
         if (formData.password !== formData.confirmPassword) return notify("Passwords do not match.", 'error');
         setIsLoading(true);
         try {
-            const res = await fetch(`http://localhost:5000/api/admin/user/reset`, {
+            const res = await fetch(`${API_BASE}/api/admin/user/reset`, {
                 method: 'POST', headers: { 'Content-Type': 'application/json' }, 
                 body: JSON.stringify({ email: formData.email, otp: formData.otp, password: formData.password })
             });
@@ -151,7 +154,7 @@ const AdminPanel = () => {
         e.preventDefault();
         setIsLoading(true);
         try {
-            const res = await fetch(`http://localhost:5000/api/admin/user/change-password`, {
+            const res = await fetch(`${API_BASE}/api/admin/user/change-password`, {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' }, 
                 body: JSON.stringify({ adminId: currentUser.id, currentPassword: passwordData.currentPassword, newPassword: passwordData.newPassword })
             });
@@ -165,7 +168,7 @@ const AdminPanel = () => {
         if(e) e.preventDefault();
         setIsLoading(true);
         try {
-            const res = await fetch('http://localhost:5000/api/admin/settings', {
+            const res = await fetch(`${API_BASE}/api/admin/settings`, {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(settingsData)
             });
             const d = await res.json();
@@ -179,7 +182,7 @@ const AdminPanel = () => {
         setIsLoading(true);
         if (activeTab === 'Settings' && settingsSubTab === 'users') {
             const method = editId ? 'PUT' : 'POST';
-            const url = editId ? `http://localhost:5000/api/admin/user/${editId}` : `http://localhost:5000/api/admin/user/create`;
+            const url = editId ? `${API_BASE}/api/admin/user/${editId}` : `${API_BASE}/api/admin/user/create`;
             const autoPassword = !editId ? Math.random().toString(36).slice(-8) : undefined;
             const payload = !editId ? { ...formData, password: autoPassword, panelLink: window.location.origin + "/admin" } : formData;
             
@@ -192,7 +195,7 @@ const AdminPanel = () => {
         } else {
             const epMap = { 'Projects': 'project', 'Mindset': 'quote', 'Feedback': 'feedback' };
             const method = editId ? 'PUT' : 'POST';
-            const url = editId ? `http://localhost:5000/api/admin/${epMap[activeTab]}/${editId}` : `http://localhost:5000/api/admin/${epMap[activeTab]}`;
+            const url = editId ? `${API_BASE}/api/admin/${epMap[activeTab]}/${editId}` : `${API_BASE}/api/admin/${epMap[activeTab]}`;
             try {
                 const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formData) });
                 const d = await res.json();
@@ -210,7 +213,7 @@ const AdminPanel = () => {
         const epMap = { 'Leads': 'lead', 'Projects': 'project', 'Mindset': 'quote', 'Feedback': 'feedback', 'User': 'user' };
         setIsLoading(true);
         try {
-            const res = await fetch(`http://localhost:5000/api/admin/${epMap[type]}/${id}`, { method: 'DELETE' });
+            const res = await fetch(`${API_BASE}/api/admin/${epMap[type]}/${id}`, { method: 'DELETE' });
             const d = await res.json();
             if (d.success) { notify("Record deleted."); type === 'User' ? fetchUsers() : fetchData(); }
             else notify("Deletion failed.", 'error');
