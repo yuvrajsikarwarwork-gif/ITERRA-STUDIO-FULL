@@ -24,7 +24,12 @@ const Contact = () => {
     let finalTimeline = formData.timeline === 'Custom' ? `${formData.customTimelineFrom}-${formData.customTimelineTo} ${formData.customTimelineUnit}` : formData.timeline;
     const payload = { name: formData.name, email: formData.contactMethod === 'Email' ? formData.contactValue : '', phone: formData.contactMethod === 'Phone' ? formData.contactValue : '', vision: formData.vision, budget: finalBudget, timeline: finalTimeline };
     try {
-      const response = await fetch('http://localhost:5000/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+
+const response = await fetch('https://iterra-backend-v1.onrender.com/api/contact', { 
+  method: 'POST', 
+  headers: { 'Content-Type': 'application/json' }, 
+  body: JSON.stringify(payload) 
+});
       const data = await response.json();
       if (data.success) {
         notify("Success! We've received your vision.", "success");

@@ -12,8 +12,8 @@ const Testimonial = () => {
     const fetchData = async () => {
       try {
         const [qRes, fRes] = await Promise.all([
-            fetch('http://localhost:5000/api/admin/all-quotes'), 
-            fetch('http://localhost:5000/api/admin/all-feedback')
+        fetch('https://iterra-backend-v1.onrender.com/api/admin/all-quotes'), 
+        fetch('https://iterra-backend-v1.onrender.com/api/admin/all-feedback')
         ]);
         const qData = await qRes.json(); 
         const fData = await fRes.json();

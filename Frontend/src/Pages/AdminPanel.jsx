@@ -42,7 +42,7 @@ const AdminPanel = () => {
     const [editId, setEditId] = useState(null);
 
     // Live Backend URL
-    const API_BASE = "https://iterra-studio-full.onrender.com";
+    const API_BASE = "https://iterra-backend-v1.onrender.com";
 
     // 2. HELPER FUNCTIONS
     const notify = (msg, type = 'success') => {

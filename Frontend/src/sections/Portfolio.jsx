@@ -7,7 +7,7 @@ const Portfolio = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/admin/all-projects')
+    fetch('https://iterra-backend-v1.onrender.com/api/admin/all-projects')
       .then(res => res.json())
       .then(res => {
         if (res.success) setWorks(res.data);

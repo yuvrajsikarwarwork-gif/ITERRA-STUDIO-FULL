@@ -5,7 +5,8 @@ const Footer = ({ scrollTo }) => {
   const [settings, setSettings] = useState(null);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/admin/settings')
+    // Updated to live backend URL
+    fetch('https://iterra-backend-v1.onrender.com/api/admin/settings')
       .then(res => res.json())
       .then(data => { if (data.success && data.data) setSettings(data.data); })
       .catch(err => console.error("Footer fetch error:", err));

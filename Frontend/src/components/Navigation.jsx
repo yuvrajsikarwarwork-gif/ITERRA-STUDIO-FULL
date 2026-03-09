@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, Menu, X, Layout, Briefcase, Mail, Home } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+
 const Navigation = ({ scrollTo }) => {
   const [isVisible, setIsVisible] = useState(true);
   const [activeTab, setActiveTab] = useState('hero'); 
