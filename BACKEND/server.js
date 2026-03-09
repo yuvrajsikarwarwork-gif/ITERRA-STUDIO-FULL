@@ -3,7 +3,7 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const contactRoutes = require('./routes/contactRoutes');
-const adminRoutes = require('./routes/AdminRoutes'); // 🔥 Added missing import
+const adminRoutes = require('./routes/AdminRoutes'); // 
 
 // Config load
 dotenv.config();
