@@ -3,7 +3,7 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const contactRoutes = require('./routes/contactRoutes');
-const adminRoutes = require('./routes/adminRoutes'); // 🔥 Added missing import
+const adminRoutes = require('./routes/AdminRoutes'); // 🔥 Added missing import
 
 // Config load
 dotenv.config();
@@ -19,7 +19,7 @@ app.use(express.json()); // Allows backend to read JSON data from frontend
 
 // Routes
 app.use('/api/contact', contactRoutes); // Public contact form
-app.use('/api/admin', adminRoutes);     // Admin tasks, OTP, and User Creation
+app.use('/api/Admin', adminRoutes);     // Admin tasks, OTP, and User Creation
 
 app.get('/', (req, res) => {
     res.send('Iterra Studio Backend is Running... 🚀');
